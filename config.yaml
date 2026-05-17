@@ -1,0 +1,16 @@
+video:
+  frame_sample_interval: 2          # seconds between sampled frames
+  motion_detection_threshold: 0.02  # 0.0-1.0, lower = more sensitive
+  buffer_size: 5                    # frames of context sent to VLM
+  reconnect_attempts: 3
+vlm:
+  default_provider: claude
+  triage_model: claude-haiku-3       # Tier 1: cheap triage
+  analysis_model: claude-sonnet-4    # Tier 2: full analysis
+  confidence_threshold: 0.7          # min score to write report
+  max_tokens: 1024
+reports:
+  output_dir: ./reports
+  formats: [pdf, json]              # pdf | docx | json
+  save_frames: true                 # include evidence frames
+  cloud_upload: false               # set true for S3
